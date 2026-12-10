@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#134e4a">
+<meta name="description" content="馬來西亞華人碑刻地點：397 處點位的類型、最早碑刻銘文年代與移民原鄉分析。資料來源：Nanyang Data（CC BY-SA 4.0）。">
+<title>馬來西亞華人碑刻地點：類型、最早銘文年代與移民原鄉</title>
+<style>
+:root {
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --teal: #0f766e;
+  --shadow: 0 10px 30px rgba(15, 23, 42, .07);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Source Han Sans TC", system-ui, sans-serif;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: inherit; }
+.hero {
+  background:
+    radial-gradient(1000px 400px at 15% 0%, rgba(20, 184, 166, .22), transparent 60%),
+    linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+  color: #fff;
+  padding: 44px 20px 54px;
+}
+.container { max-width: 1040px; margin: 0 auto; }
+.kicker {
+  font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+  color: #99f6e4; font-weight: 800; margin-bottom: 10px;
+}
+h1 {
+  font-size: clamp(28px, 7vw, 46px);
+  line-height: 1.15; margin: 0 0 12px; letter-spacing: -.02em;
+}
+.lead {
+  font-size: clamp(15px, 3.6vw, 20px);
+  color: #cbd5e1; margin: 0 0 22px; max-width: 760px;
+}
+.source {
+  display: inline-block;
+  background: rgba(255, 255, 255, .10);
+  border: 1px solid rgba(153, 246, 228, .45);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  color: #ccfbf1;
+  max-width: 100%;
+}
+.source a { color: #5eead4; font-weight: 800; text-decoration: none; }
+.source a:hover { text-decoration: underline; }
+.map-cta {
+  display: inline-block;
+  margin: 14px 0 0 10px;
+  background: #5eead4;
+  color: #0f172a;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 900;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(94, 234, 212, .28);
+}
+.map-cta:hover { background: #99f6e4; }
+.dl-cta {
+  display: inline-block;
+  margin: 14px 0 0 10px;
+  background: rgba(255, 255, 255, .08);
+  color: #ccfbf1;
+  border: 1px solid rgba(153, 246, 228, .55);
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.dl-cta:hover { background: rgba(153, 246, 228, .16); border-color: #5eead4; }
+main { padding: 0 18px 56px; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: -34px 0 26px;
+  position: relative;
+  z-index: 2;
+}
+.stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+.stat .label { font-size: 12px; color: var(--muted); }
+.stat .value { font-size: clamp(24px, 6vw, 32px); font-weight: 900; line-height: 1.15; letter-spacing: -.02em; }
+.stat .value small { font-size: 13px; font-weight: 600; color: var(--muted); }
+.stat .desc { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, .035);
+}
+.card h2 { font-size: clamp(19px, 4.5vw, 24px); margin: 0 0 4px; letter-spacing: -.01em; }
+.card h3 { font-size: 16px; margin: 24px 0 10px; }
+.card .sub { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+.note {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border-left: 3px solid #14b8a6;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #475569;
+}
+.hbars { display: grid; gap: 11px; }
+.hbar {
+  display: grid;
+  grid-template-columns: minmax(108px, 158px) 1fr 86px;
+  align-items: center;
+  gap: 10px;
+}
+.hbar-label { font-size: 14px; color: #1e293b; overflow-wrap: anywhere; }
+.hbar-track { background: #f1f5f9; border-radius: 7px; height: 22px; overflow: hidden; }
+.hbar-fill { height: 100%; border-radius: 7px; }
+.hbar-value {
+  font-size: 13px; font-weight: 800; text-align: right;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.hbar-value span { color: var(--muted); font-weight: 500; font-size: 11px; }
+.vchart { display: flex; gap: 6px; align-items: flex-end; margin-top: 8px; }
+.vcol { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: stretch; }
+.vvalue { font-size: 12px; font-weight: 800; text-align: center; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+.vbar-area { height: 190px; display: flex; align-items: flex-end; }
+.vbar { width: 100%; border-radius: 6px 6px 0 0; min-height: 2px; }
+.vlabel {
+  font-size: 11px; color: #475569; text-align: center;
+  margin-top: 6px; line-height: 1.25; overflow-wrap: anywhere;
+}
+.funnel {
+  display: flex; align-items: stretch; justify-content: center;
+  gap: 8px; flex-wrap: wrap; margin: 18px 0 6px;
+}
+.fstep {
+  flex: 1 1 120px; background: #f8fafc; border: 1px solid var(--line);
+  border-radius: 14px; padding: 14px 12px; text-align: center;
+}
+.fstep b { display: block; font-size: 30px; line-height: 1.1; letter-spacing: -.02em; }
+.fstep span { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
+.farrow { align-self: center; color: #94a3b8; font-size: 20px; font-weight: 700; }
+.table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid #eef2f7; text-align: left; }
+th { font-size: 12px; color: var(--muted); font-weight: 700; background: #f8fafc; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+.method { font-size: 13px; color: #475569; }
+.method h2 { font-size: 18px; color: var(--ink); }
+.method h3 { font-size: 15px; color: var(--ink); margin: 18px 0 6px; }
+.method ul { padding-left: 20px; margin: 8px 0 0; }
+.method li { margin-bottom: 7px; }
+.method a, .cite a, footer a {
+  color: #0f766e; text-decoration: underline; text-underline-offset: 2px;
+}
+.cite {
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #134e4a;
+  overflow-wrap: anywhere;
+}
+.cite strong { color: #0f172a; }
+.cite .en { display: block; margin-top: 4px; color: #475569; }
+code {
+  background: #f1f5f9; border-radius: 4px; padding: 1px 5px;
+  font-size: 12px; overflow-wrap: anywhere;
+}
+footer {
+  border-top: 1px solid var(--line); background: #fff;
+  padding: 26px 18px 34px; text-align: center;
+  color: var(--muted); font-size: 13px;
+}
+footer strong { color: var(--ink); }
+footer .small { font-size: 12px; margin-top: 8px; }
+@media (max-width: 560px) {
+  .hero { padding: 34px 16px 46px; }
+  main { padding: 0 12px 44px; }
+  .card { padding: 20px 16px; border-radius: 16px; }
+  .hbar { grid-template-columns: 1fr 74px; gap: 3px 8px; }
+  .hbar-label { grid-column: 1 / -1; font-size: 13px; }
+  .hbar-track { grid-column: 1; }
+  .hbar-value { grid-column: 2; }
+  .hbar-value span { display: none; }
+  .vbar-area { height: 150px; }
+  .vlabel { font-size: 10px; }
+  .farrow { display: none; }
+  .fstep { flex-basis: 30%; padding: 12px 6px; }
+  .fstep b { font-size: 24px; }
+  .map-cta { display: block; margin: 12px 0 0; width: fit-content; }
+  .dl-cta { display: block; margin: 8px 0 0; width: fit-content; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="container">
+    <div class="kicker">Nanyang Data · 01-franke_malaysia</div>
+    <h1>馬來西亞華人碑刻地點</h1>
+    <p class="lead">397 處點位的類型、最早碑刻銘文年代與移民原鄉<br><span style="font-size:.78em;color:#cbd5e1">Chinese sites in Malaysia described by Wolfgang Franke (1988)</span></p>
+    <div class="source">資料來源：<a href="https://nanyang-data.info/" target="_blank" rel="noopener">Nanyang Data</a>（CC BY-SA 4.0）</div>
+    <a class="map-cta" href="01-franke_malaysia_origins_map.html">開啟原鄉互動地圖（83 筆候選）→</a>
+    <a class="dl-cta" href="nanyang_origins_package.zip" download>下載全部檔案（ZIP）↓</a>
+  </div>
+</header>
+
+<main class="container">
+  <section class="stats" aria-label="重點數字">
+    <div class="stat">
+      <div class="label">點位總數</div>
+      <div class="value">397 <small>處</small></div>
+      <div class="desc">CSV／YAML 各 397 筆、ID 完全對應；314 處有經緯度（79.1%）</div>
+    </div>
+    <div class="stat">
+      <div class="label">最大類型</div>
+      <div class="value" style="font-size:22px">廟宇／宗教場所</div>
+      <div class="desc">166 處（41.8%）</div>
+    </div>
+    <div class="stat">
+      <div class="label">最集中時段</div>
+      <div class="value">1900–1949</div>
+      <div class="desc">178 處（44.9% 的已知年代點位）</div>
+    </div>
+    <div class="stat">
+      <div class="label">同鄉團體點位</div>
+      <div class="value">81 <small>處</small></div>
+      <div class="desc">占全部 20.4%</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>一、點位類型</h2>
+    <p class="sub">原始資料沒有 type 欄位，依中英文名稱中的關鍵字推估。</p>
+    <div class="hbars" role="img" aria-label="點位類型長條圖">
+      <div class="hbar"><div class="hbar-label">廟宇／宗教場所</div><div class="hbar-track"><div class="hbar-fill" style="width:100.0%;background:#c2410c"></div></div><div class="hbar-value">166<span>（41.8%）</span></div></div>
+<div class="hbar"><div class="hbar-label">義山／墓地</div><div class="hbar-track"><div class="hbar-fill" style="width:54.2%;background:#4b5563"></div></div><div class="hbar-value">90<span>（22.7%）</span></div></div>
+<div class="hbar"><div class="hbar-label">會館／同鄉會</div><div class="hbar-track"><div class="hbar-fill" style="width:51.2%;background:#0f766e"></div></div><div class="hbar-value">85<span>（21.4%）</span></div></div>
+<div class="hbar"><div class="hbar-label">宗祠／家廟</div><div class="hbar-track"><div class="hbar-fill" style="width:14.5%;background:#7c3aed"></div></div><div class="hbar-value">24<span>（6.0%）</span></div></div>
+<div class="hbar"><div class="hbar-label">其他／紀念物</div><div class="hbar-track"><div class="hbar-fill" style="width:10.8%;background:#9ca3af"></div></div><div class="hbar-value">18<span>（4.5%）</span></div></div>
+<div class="hbar"><div class="hbar-label">學校／書院</div><div class="hbar-track"><div class="hbar-fill" style="width:8.4%;background:#2563eb"></div></div><div class="hbar-value">14<span>（3.5%）</span></div></div>
+    </div>
+    <p class="note">
+      廟宇／宗教場所是最主要類型（166 處，41.8%），
+      其次為義山／墓地（90 處）與會館／同鄉會（85 處）。
+      類型為名稱推估，並非原始資料的正式欄位。另，314 處有經緯度；未定位的 83 處中，
+      義山／墓地占 44 處（53.0%；若把
+      fm-wf-039「Other tombstones and memorial sites」計入，則為 45 處、54.2%，
+      型別總表的 90 處即採此寬鬆定義），與 metadata 所說墓葬最難定位相符。
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>二、最早碑刻銘文年代</h2>
+    <p class="sub">以 <code>dateISO</code>（Franke &amp; Chen 記錄的最早碑刻銘文年代）為準，取第一個四位數年份；原書指出這通常是地點年代的重要指標。</p>
+    <div class="vchart" role="img" aria-label="最早碑刻銘文年代分布長條圖">
+      <div class="vcol"><div class="vvalue">9</div><div class="vbar-area"><div class="vbar" style="height:5.1%;background:#0e7490"></div></div><div class="vlabel">1600–1799</div></div>
+<div class="vcol"><div class="vvalue">21</div><div class="vbar-area"><div class="vbar" style="height:11.8%;background:#0e7490"></div></div><div class="vlabel">1800–1849</div></div>
+<div class="vcol"><div class="vvalue">151</div><div class="vbar-area"><div class="vbar" style="height:84.8%;background:#0e7490"></div></div><div class="vlabel">1850–1899</div></div>
+<div class="vcol"><div class="vvalue">178</div><div class="vbar-area"><div class="vbar" style="height:100.0%;background:#0e7490"></div></div><div class="vlabel">1900–1949</div></div>
+<div class="vcol"><div class="vvalue">37</div><div class="vbar-area"><div class="vbar" style="height:20.8%;background:#0e7490"></div></div><div class="vlabel">1950–1999</div></div>
+<div class="vcol"><div class="vvalue">1</div><div class="vbar-area"><div class="vbar" style="height:1.2%;background:#9ca3af"></div></div><div class="vlabel">未詳</div></div>
+    </div>
+    <p class="note">
+      絕大多數點位集中於 <strong>1850–1949 年</strong>，合計
+      329 處
+      （83.1% 的已知年代點位）；
+      其中 <strong>1900–1949 年</strong>最多（178 處）。
+      1 處沒有 <code>dateISO</code>。單一十年期則以 1890s 的 54 處最高。
+      最早銘文年代通常可作為地點年代指標，但不等於建築創建年。
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>三、移民原鄉</h2>
+    <p class="sub">用兩步關鍵字，先篩出同鄉團體，再從名稱判斷原鄉。</p>
+
+    <div class="funnel" aria-label="兩步篩選流程">
+      <div class="fstep"><b>397</b><span>全部點位</span></div>
+      <div class="farrow">→</div>
+      <div class="fstep"><b>81</b><span>同鄉團體<br>（Step 1）</span></div>
+      <div class="farrow">→</div>
+      <div class="fstep"><b>80</b><span>可判定原鄉<br>（Step 2）</span></div>
+    </div>
+
+    <h3>省級／大類原鄉</h3>
+    <div class="hbars" role="img" aria-label="移民原鄉大類長條圖">
+      <div class="hbar"><div class="hbar-label">廣東</div><div class="hbar-track"><div class="hbar-fill" style="width:100.0%;background:#0f766e"></div></div><div class="hbar-value">37<span>（45.7%）</span></div></div>
+<div class="hbar"><div class="hbar-label">福建</div><div class="hbar-track"><div class="hbar-fill" style="width:70.3%;background:#c2410c"></div></div><div class="hbar-value">26<span>（32.1%）</span></div></div>
+<div class="hbar"><div class="hbar-label">海南</div><div class="hbar-track"><div class="hbar-fill" style="width:37.8%;background:#2563eb"></div></div><div class="hbar-value">14<span>（17.3%）</span></div></div>
+<div class="hbar"><div class="hbar-label">廣西</div><div class="hbar-track"><div class="hbar-fill" style="width:5.4%;background:#7c3aed"></div></div><div class="hbar-value">2<span>（2.5%）</span></div></div>
+<div class="hbar"><div class="hbar-label">客家</div><div class="hbar-track"><div class="hbar-fill" style="width:8.1%;background:#b45309"></div></div><div class="hbar-value">3<span>（3.7%）</span></div></div>
+    </div>
+    <p class="note">
+      一筆可能同時屬於多個原鄉，例如 2 筆「廣東暨汀州會館」同時計入廣東與福建，
+      所以各類相加（37＋26＋14＋2＋3＝82）會比可判定筆數 80 多 2。
+      圖表中的「客家」僅計名稱明確含客家／客屬者 3 筆；若一併計入嘉應、大埔、茶陽、汀州、應和等客家相關會館，則有 12 筆。
+    </p>
+
+    <h3>主要原鄉關鍵字（命中 2 筆以上）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>原鄉</th><th class="num">筆數</th></tr></thead>
+        <tbody>
+          <tr><td>瓊州</td><td class="num">14</td></tr>
+<tr><td>福建</td><td class="num">8</td></tr>
+<tr><td>廣肇</td><td class="num">4</td></tr>
+<tr><td>潮州</td><td class="num">3</td></tr>
+<tr><td>廣東</td><td class="num">3</td></tr>
+<tr><td>客家／客屬</td><td class="num">3</td></tr>
+<tr><td>惠州</td><td class="num">2</td></tr>
+<tr><td>茶陽</td><td class="num">2</td></tr>
+<tr><td>廣西</td><td class="num">2</td></tr>
+<tr><td>永春</td><td class="num">2</td></tr>
+<tr><td>汀州</td><td class="num">2</td></tr>
+<tr><td>岡州</td><td class="num">2</td></tr>
+<tr><td>嘉應</td><td class="num">2</td></tr>
+<tr><td>增龍</td><td class="num">2</td></tr>
+<tr><td>惠安</td><td class="num">2</td></tr>
+<tr><td>大埔</td><td class="num">2</td></tr>
+<tr><td>興安</td><td class="num">2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      其餘原鄉關鍵字各命中 1 筆，合計 26 筆。
+      無法判定原鄉的有 1 筆：古城會館（fm-wf-072）。
+    </p>
+  </section>
+
+  <section class="card method">
+    <h2>資料集與引用</h2>
+    <p class="sub">依專案 README 的指示，引用時採用各資料層的 metadata。</p>
+    <ul>
+      <li><strong>資料集：</strong>Chinese sites in Malaysia described by Wolfgang Franke (1988)（Nanyang Data 資料層 <code>01-franke_malaysia</code>，版本日期 2024-06-12）。</li>
+      <li><strong>原始文獻：</strong>Wolfgang Franke、Tieh-fan Chen 陳鐵凡（編），《Chinese Epigraphic Materials in Malaysia》，3 卷，Kuala Lumpur: University of Malaya Press，1982–1987。</li>
+      <li><strong>數位整理：</strong>Kenneth Dean 丁荷生、Marcus Bingenheimer 馬徳偉、Wang Junlin 汪俊霖、Wu Fei 吴菲（2024）。</li>
+      <li><strong>致謝：</strong>Wolfgang Franke 傅吾康, Tieh-fan Chen 陳鐵凡, Kenneth Dean 丁荷生, Marcus Bingenheimer 馬徳偉, Wang Junlin 汪俊霖, and Wu Fei 吴菲。</li>
+      <li><strong>授權與聯絡：</strong><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>；<a href="mailto:m.bingenheimer@gmail.com">m.bingenheimer@gmail.com</a>。</li>
+      <li><strong>資料範圍：</strong>Franke &amp; Chen 原書列出的全部 397 處；2024 年團隊就仍存在且可辨識者進行地理定位，成功 314 處（79.1%），83 處沒有經緯度，其中以義山／墓地 44 處最多（53.0%；若計入 fm-wf-039 則為 45 處、54.2%）；313 處有地址。</li>
+    </ul>
+    <p class="cite">
+      <strong>建議引用：</strong>Nanyang Data (2024). <em>Chinese sites in Malaysia described by Wolfgang Franke (1988)</em> [Data layer 01-franke_malaysia]. Compiled by Kenneth Dean, Marcus Bingenheimer, Wang Junlin, and Wu Fei, based on W. Franke &amp; T.-f. Chen (Eds.), <em>Chinese Epigraphic Materials in Malaysia</em> (1982–1987). <a href="https://nanyang-data.info/" target="_blank" rel="noopener">https://nanyang-data.info/</a>. License: <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.
+      <span class="en">本頁統計與圖表由上述資料層重新計算；類型與原鄉均為依名稱關鍵字推估，並非原資料欄位。</span>
+    </p>
+  </section>
+
+  <section class="card method">
+    <h2>分析與限制</h2>
+    <ul>
+      <li><strong>類型（推估）：</strong>原始資料沒有 <code>type</code> 欄位；依 <code>siteNameZh</code> 與 <code>siteNameAlt1</code> 的關鍵字，以「墓地 → 學校 → 宗祠 → 會館 → 廟宇 → 其他」的優先序推估。名稱資訊不足者歸入「其他／紀念物」，因此類型統計為近似值。</li>
+      <li><strong>欄位選擇：</strong><code>siteNameZh</code>（中文名稱）。同鄉團體的性質與原鄉在中文名稱中最直接；<code>siteNameZh</code> 有 332/397 非空，Step 1 篩出的 81 筆中有 81 筆含中文名稱；英文欄位含 <code>hui-kuan</code>／<code>landsmannschaft</code> 但中文名稱空白者為 0 筆。</li>
+      <li><strong>Step 1 關鍵字：</strong><code>會館</code>、<code>館／舘</code>、<code>公所</code>、<code>公會</code>、<code>同鄉會</code>、<code>公館</code>、<code>同鄉</code>（含簡體與異體）。排除職業公會（商業職員公會、理髮行工會）與華人綜合會堂（平章會館）。</li>
+      <li><strong>Step 2 關鍵字：</strong>省級（福建、廣東、廣西、海南）、府州級（潮州、惠州、嘉應／梅州、漳州、泉州、福州、雷州、瓊州、汀州）、縣級（安溪、永春、晉江、惠安、同安、金廈、龍巖、永定、詔安、大埔、台山、南海、番禺、順德、香山／中山、增龍、東安、清遠、會寧、寧陽）、合稱／古名（廣肇、四邑、岡州、海陸、興安、茶陽、韓江、漳泉、閩南、鵝城、應和）與族群（客家／客屬）。</li>
+      <li><strong>年代：</strong><code>dateISO</code> 是 Franke &amp; Chen 記錄的「最早碑刻銘文年代」，通常可作為該地點年代的重要指標，但不等於建築創建年，建立年代可能更早。解析時取字串中第一個四位數年份，例如 <code>1860s</code> → 1860、<code>1890/91</code> → 1890、<code>1751-1800</code> → 1751。396/397 筆有 <code>dateISO</code>。</li>
+      <li><strong>限制：</strong>本層以 Franke &amp; Chen 所列點位為範圍，並非馬來西亞華人碑刻的完整母體；類型與年代分布只代表此資料層。原鄉分析只適用於名稱保留會館／公所／同鄉會及其原鄉的點位，不能推論全部 397 處的移民組成。一般廟宇、義山若名稱只有神明或地名，仍需地方志、碑文或會館史料才能判定。</li>
+      <li><strong>技術：</strong>本頁由 Python 讀取 CSV／YAML 與 metadata 後產生，資料直接內嵌，無外部 JavaScript、CSS、字型或圖片。單一 <code>index.html</code> 可直接上傳 GitHub Pages，在任何子路徑下都能運作。</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <strong>資料來源：Nanyang Data（CC BY-SA 4.0）</strong><br>
+    <a href="https://nanyang-data.info/" target="_blank" rel="noopener">https://nanyang-data.info/</a>
+    ｜資料層：01-franke_malaysia.csv / 01-franke_malaysia.yaml
+    ｜版本：2024-06-12｜<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">授權條款</a>
+    <div class="small">引用時請依資料層 metadata 標註原始文獻與數位整理者。本頁為單一 HTML 檔，響應式設計，適合手機瀏覽與 GitHub Pages 靜態託管。</div>
+  </div>
+</footer>
+</body>
+</html>
